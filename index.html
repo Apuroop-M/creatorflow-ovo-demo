@@ -1,0 +1,2611 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CreatorFlow — OVO Talent Engineering Internship Demo</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-elevated: #111622;
+      --bg-card: #151b2a;
+      --bg-card-hover: #1b2235;
+      --bg-input: #0e131e;
+      --border: #242d42;
+      --border-strong: #33405c;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --accent-border: rgba(99, 102, 241, 0.4);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.14);
+      --violet: #a855f7;
+      --violet-soft: rgba(168, 85, 247, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-input: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --accent-border: rgba(79, 70, 229, 0.35);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.1);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.1);
+      --cyan: #0891b2;
+      --cyan-soft: rgba(8, 145, 178, 0.1);
+      --violet: #7c3aed;
+      --violet-soft: rgba(124, 58, 237, 0.1);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    code, .mono { font-family: var(--font-mono); }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+    }
+    [data-theme="light"] .brand-badge { color: var(--accent); }
+
+    /* Trie Search Wrapper */
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 480px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 76px 9px 38px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-clear {
+      position: absolute;
+      right: 54px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      padding: 2px 6px;
+      border-radius: 6px;
+      display: none;
+    }
+    .search-clear:hover { color: var(--text); background: var(--border); }
+    .search-clear.visible { display: block; }
+    .search-kbd {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .trie-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      z-index: 50;
+      display: none;
+      overflow: hidden;
+    }
+    .trie-dropdown.open { display: block; }
+    .trie-dd-meta {
+      padding: 7px 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-input);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .trie-dd-list { max-height: 240px; overflow-y: auto; }
+    .trie-dd-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+    }
+    .trie-dd-item:last-child { border-bottom: none; }
+    .trie-dd-item:hover { background: var(--bg-card-hover); }
+    .match-hl {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-weight: 700;
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+    [data-theme="light"] .match-hl { color: var(--accent); }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 13px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+    .btn-success {
+      background: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--green);
+    }
+    .btn-success:hover:not(:disabled) {
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-danger-ghost {
+      color: var(--text-dim);
+      padding: 6px;
+      border-radius: 8px;
+    }
+    .btn-danger-ghost:hover {
+      color: var(--rose);
+      background: var(--rose-soft);
+    }
+    .btn-icon {
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+    }
+    .btn-icon:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .stack-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+    [data-theme="light"] .stack-pill { color: var(--accent); }
+
+    /* Container */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .bigo-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+    }
+    .bigo-tag.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+    .bigo-tag.green {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+    .bigo-tag.violet {
+      background: var(--violet-soft);
+      color: var(--violet);
+      border-color: rgba(168, 85, 247, 0.25);
+    }
+
+    /* Main Split Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Spotlight Card (Heap peek()) */
+    .spotlight {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(6, 182, 212, 0.08)), var(--bg-card);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .spotlight-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-hover);
+      margin-bottom: 6px;
+    }
+    [data-theme="light"] .spotlight-eyebrow { color: var(--accent); }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .spotlight-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .spotlight-sub {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+    .score-orb {
+      text-align: right;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+    }
+    .score-orb-val {
+      font-size: 24px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--accent-hover);
+      line-height: 1.1;
+    }
+    [data-theme="light"] .score-orb-val { color: var(--accent); }
+    .score-orb-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+    }
+    .formula-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .formula-bar strong { color: var(--text); font-family: var(--font-mono); }
+    .spotlight-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Pipeline Section */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-bar {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--bg-elevated);
+    }
+    .filter-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .filter-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .filter-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border-color: var(--accent-border);
+    }
+    [data-theme="light"] .filter-pill.active { color: var(--accent); }
+    .pill-count {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      opacity: 0.8;
+    }
+
+    /* Deal List */
+    .deal-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .deal-row {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1.5fr) 105px 128px 100px auto;
+      gap: 12px;
+      align-items: center;
+      transition: background 0.15s;
+    }
+    .deal-row:last-child { border-bottom: none; }
+    .deal-row:hover { background: var(--bg-card-hover); }
+    .deal-row.highlighted {
+      background: var(--accent-soft);
+      outline: 1px solid var(--accent-border);
+      outline-offset: -1px;
+    }
+    .heap-idx {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .heap-idx.top {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-hover);
+    }
+    [data-theme="light"] .heap-idx.top { color: var(--accent); }
+    .deal-main { min-width: 0; }
+    .deal-title-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .deal-creator {
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .deal-id {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+    .deal-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .tag-chip {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .deal-val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+    }
+    .urgency-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+    .urg-critical { background: var(--rose-soft); color: var(--rose); }
+    .urg-high { background: var(--amber-soft); color: var(--amber); }
+    .urg-medium { background: var(--cyan-soft); color: var(--cyan); }
+    .urg-low { background: var(--bg-input); color: var(--text-dim); }
+
+    .stage-select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      cursor: pointer;
+    }
+    .score-col { display: flex; flex-direction: column; gap: 4px; }
+    .score-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .score-bar-bg {
+      height: 5px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      transition: width 0.25s ease;
+    }
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-mini {
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      transition: all 0.12s;
+    }
+    .btn-mini:hover {
+      border-color: var(--accent-border);
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+    }
+    .empty-state {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Right Inspector Column */
+    .inspector {
+      position: sticky;
+      top: 74px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .insp-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px;
+      background: var(--bg-input);
+      border-bottom: 1px solid var(--border);
+    }
+    .insp-tab {
+      padding: 6px 4px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+      transition: all 0.12s;
+    }
+    .insp-tab:hover { color: var(--text); }
+    .insp-tab.active {
+      background: var(--bg-card);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border);
+    }
+    .insp-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .insp-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .heap-svg-wrap {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      overflow-x: auto;
+    }
+    .heap-array {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .heap-cell {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .heap-cell:hover, .heap-cell.active {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .heap-cell .idx { color: var(--text-dim); margin-right: 4px; }
+    .heap-cell .sc { color: var(--accent-hover); font-weight: 700; }
+    [data-theme="light"] .heap-cell .sc { color: var(--accent); }
+
+    .log-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      max-height: 130px;
+      overflow-y: auto;
+    }
+    .log-entry { padding: 2px 0; border-bottom: 1px dashed var(--border); }
+    .log-entry:last-child { border-bottom: none; }
+    .log-op { color: var(--green); font-weight: 700; }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mini-stat {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+    .mini-stat-label { font-size: 11px; color: var(--text-dim); }
+    .mini-stat-val { font-size: 18px; font-weight: 700; font-family: var(--font-mono); margin-top: 2px; }
+
+    .sample-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sample-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .sample-chip:hover {
+      border-color: var(--accent-border);
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+    }
+
+    /* Stack Visual */
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+    .stack-frame {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .stack-frame.top {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    /* Map Lookup */
+    .lookup-row {
+      display: flex;
+      gap: 6px;
+    }
+    .lookup-input {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .lookup-result {
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal.wide { max-width: 760px; }
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--bg-card);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .field input, .field select, .field textarea {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .score-preview {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    /* Code viewer inside Java modal */
+    .code-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    pre.code-block {
+      background: #0b0f19;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: slideIn 0.2s ease;
+    }
+    .toast.green { border-left-color: var(--green); }
+    .toast.amber { border-left-color: var(--amber); }
+    @keyframes slideIn {
+      from { transform: translateX(20px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .workspace { grid-template-columns: 1fr; }
+      .inspector { position: static; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .deal-row {
+        grid-template-columns: 38px minmax(0, 1fr) auto;
+        gap: 8px;
+      }
+      .deal-val-col, .score-col, .stage-col { grid-column: 2 / -1; }
+      .form-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">CF</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="brand-name">CreatorFlow</span>
+            <span class="brand-badge">OVO Talent Demo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="Trie prefix search: creator, brand, tag..." autocomplete="off" />
+        <button id="searchClear" class="search-clear" type="button" title="Clear search" aria-label="Clear search">✕</button>
+        <span class="search-kbd">O(m)</span>
+        <div id="trieDropdown" class="trie-dropdown" role="listbox" aria-label="Search suggestions">
+          <div id="trieDdMeta" class="trie-dd-meta"></div>
+          <div id="trieDdList" class="trie-dd-list"></div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="undoBtn" class="btn btn-secondary" type="button" disabled title="Pop last action from Undo Stack (Ctrl/Cmd+Z)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          Undo <span id="stackCountBadge" class="stack-pill">0</span>
+        </button>
+        <button id="javaCodeBtn" class="btn btn-secondary" type="button" title="View Java reference classes">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Java Code
+        </button>
+        <button id="resetBtn" class="btn btn-secondary" type="button" title="Reset sample creator deals">Reset</button>
+        <button id="addDealBtn" class="btn btn-primary" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          Add Deal
+        </button>
+        <button id="themeBtn" class="btn-icon" type="button" aria-label="Toggle light/dark theme" title="Toggle theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Row powered by DealMapIndex (HashMap O(1)) -->
+    <section class="kpi-grid" aria-label="Pipeline metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Active Pipeline <span class="bigo-tag green">HashMap O(1)</span></div>
+        <div id="kpiPipeline" class="kpi-value">$0</div>
+        <div id="kpiPipelineSub" class="kpi-sub">0 active deals (excluding Paid)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Top Priority Score <span class="bigo-tag">Heap peek() O(1)</span></div>
+        <div id="kpiTopScore" class="kpi-value">0</div>
+        <div id="kpiTopSub" class="kpi-sub">Highest-weighted deal in Max-Heap</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Paid / Closed <span class="bigo-tag violet">Stage Index</span></div>
+        <div id="kpiPaid" class="kpi-value">$0</div>
+        <div id="kpiPaidSub" class="kpi-sub">0 completed sponsorships</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Indexed Search Tokens <span class="bigo-tag amber">Trie O(m)</span></div>
+        <div id="kpiTokens" class="kpi-value">0</div>
+        <div id="kpiTokensSub" class="kpi-sub">0 nodes · 0 deals in map</div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <!-- Left Main Column -->
+      <section aria-label="Creator Deal Pipeline">
+        <!-- Top Deal Spotlight -->
+        <div id="spotlightCard" class="spotlight"></div>
+
+        <!-- Deals List -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              Active Deal Queue
+              <span id="sortBadge" class="bigo-tag">Sorted by Max-Heap Order</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);">
+              Showing <strong id="visibleCount" class="mono">0</strong> deals
+            </div>
+          </div>
+          <div id="stageFilters" class="filter-bar" role="tablist" aria-label="Filter deals by stage"></div>
+          <div id="dealList" class="deal-list"></div>
+        </div>
+      </section>
+
+      <!-- Right Inspector Column -->
+      <aside class="inspector" aria-label="Under the Hood Data Structures Inspector">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+              Under the Hood: Live DS View
+            </div>
+            <span class="bigo-tag">Java-Style</span>
+          </div>
+
+          <div class="insp-tabs" role="tablist">
+            <button class="insp-tab active" data-tab="heap" type="button">Max-Heap</button>
+            <button class="insp-tab" data-tab="trie" type="button">Trie</button>
+            <button class="insp-tab" data-tab="stack" type="button">Stack</button>
+            <button class="insp-tab" data-tab="map" type="button">HashMap</button>
+          </div>
+
+          <div id="inspectorBody" class="insp-body"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header" style="padding:10px 14px;">
+            <span class="panel-title" style="font-size:12px;">Recent Data Structure Operations</span>
+            <span id="opCountBadge" class="deal-id">0 ops</span>
+          </div>
+          <div class="insp-body" style="padding:10px 14px;">
+            <div id="opLog" class="log-box"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Add Deal Modal -->
+  <div id="addModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="addModalTitle" style="font-size:16px;font-weight:700;">Add New Creator Deal</h2>
+        <button id="closeAddModal" class="btn-icon" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <form id="addDealForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fCreator">Creator Name</label>
+              <input id="fCreator" type="text" required placeholder="e.g. Maya Lin" />
+            </div>
+            <div class="field">
+              <label for="fHandle">Handle</label>
+              <input id="fHandle" type="text" required placeholder="e.g. @mayabuilds" />
+            </div>
+            <div class="field">
+              <label for="fBrand">Brand Sponsor</label>
+              <input id="fBrand" type="text" required placeholder="e.g. Notion" />
+            </div>
+            <div class="field">
+              <label for="fTag">Category Tag</label>
+              <input id="fTag" type="text" required placeholder="e.g. tech, education, fitness" />
+            </div>
+            <div class="field">
+              <label for="fValue">Deal Value (USD)</label>
+              <input id="fValue" type="number" min="500" max="500000" step="500" required value="12000" />
+            </div>
+            <div class="field">
+              <label for="fUrgency">Urgency Factor</label>
+              <select id="fUrgency">
+                <option value="critical">Critical (×2.0 — Due &lt; 3d)</option>
+                <option value="high" selected>High (×1.5 — Due &lt; 7d)</option>
+                <option value="medium">Medium (×1.2 — Due &lt; 14d)</option>
+                <option value="low">Low (×1.0 — Flexible)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fStage">Pipeline Stage</label>
+              <select id="fStage">
+                <option value="Lead">Lead (×1.0)</option>
+                <option value="Negotiation" selected>Negotiation (×1.25)</option>
+                <option value="Contract">Contract (×1.5)</option>
+                <option value="Live">Live (×1.75)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fDeliverable">Deliverable</label>
+              <input id="fDeliverable" type="text" required placeholder="e.g. 1× YouTube integration" />
+            </div>
+          </div>
+          <div class="score-preview">
+            <span style="color:var(--text-muted);">Live Max-Heap Priority Score</span>
+            <strong id="previewScore" class="mono" style="font-size:17px;color:var(--accent-hover);">0</strong>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancelAddModal" class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">offer() into Max-Heap</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Java Code Reference Modal -->
+  <div id="javaModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="javaModalTitle">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h2 id="javaModalTitle" style="font-size:16px;font-weight:700;">Matching Java Reference Classes</h2>
+        <button id="closeJavaModal" class="btn-icon" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:12px;color:var(--text-muted);">
+          The JavaScript classes running this browser app mirror standard Java DSA conventions 1-to-1. Click a class to inspect:
+        </p>
+        <div class="code-tabs" id="javaCodeTabs">
+          <button class="filter-pill active" data-java="heap" type="button">DealPriorityQueue.java</button>
+          <button class="filter-pill" data-java="trie" type="button">CreatorSearchTrie.java</button>
+          <button class="filter-pill" data-java="stack" type="button">ActionHistoryStack.java</button>
+        </div>
+        <pre id="javaCodeView" class="code-block"></pre>
+      </div>
+      <div class="modal-footer">
+        <button id="closeJavaModalBtn" class="btn btn-secondary" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       1. CONSTANTS & PRIORITY SCORING FORMULA
+       Mirrors CreatorDeal.java helper constants for stage & urgency weights.
+       ========================================================================= */
+    const STAGES = ['Lead', 'Negotiation', 'Contract', 'Live', 'Paid'];
+    const STAGE_MULTIPLIER = {
+      Lead: 1.0,
+      Negotiation: 1.25,
+      Contract: 1.5,
+      Live: 1.75,
+      Paid: 0.0
+    };
+    const URGENCY_FACTOR = {
+      critical: 2.0,
+      high: 1.5,
+      medium: 1.2,
+      low: 1.0
+    };
+    const URGENCY_LABEL = {
+      critical: 'Critical',
+      high: 'High',
+      medium: 'Medium',
+      low: 'Low'
+    };
+
+    function computePriorityScore(deal) {
+      if (deal.stage === 'Paid') return 0;
+      const valueScore = deal.value / 1000; // normalize $12,000 -> 12
+      const urg = URGENCY_FACTOR[deal.urgency] || 1.0;
+      const stg = STAGE_MULTIPLIER[deal.stage] || 1.0;
+      return Math.round(valueScore * urg * stg * 10);
+    }
+
+    function cloneDeal(d) {
+      return { ...d };
+    }
+
+    function cloneDealsList(list) {
+      return list.map(cloneDeal);
+    }
+
+    /* =========================================================================
+       2. MAX-HEAP PRIORITY QUEUE (Mirrors Java PriorityQueue with Comparator)
+       Time Complexities:
+         - offer(deal):  O(log n)
+         - poll():       O(log n)
+         - peek():       O(1)
+         - toArray():    O(1) snapshot / O(n log n) when sorted for table view
+       ========================================================================= */
+    class DealPriorityQueue {
+      constructor() {
+        this.heap = []; // 0-indexed binary max-heap: parent = (i-1)>>1, left = 2i+1, right = 2i+2
+        this.lastOpSummary = 'Initialized empty Max-Heap';
+      }
+
+      size() {
+        return this.heap.length;
+      }
+
+      isEmpty() {
+        return this.heap.length === 0;
+      }
+
+      // O(1) — returns highest-priority deal without removing it
+      peek() {
+        return this.heap.length > 0 ? this.heap[0] : null;
+      }
+
+      // O(log n) — inserts deal and restores max-heap invariant via siftUp
+      offer(deal) {
+        this.heap.push(deal);
+        const swaps = this._siftUp(this.heap.length - 1);
+        this.lastOpSummary = `offer(${deal.id}, score=${deal.priorityScore}) · ${swaps} siftUp swap(s)`;
+      }
+
+      // O(log n) — removes and returns highest-priority deal via siftDown
+      poll() {
+        if (this.heap.length === 0) return null;
+        const max = this.heap[0];
+        const last = this.heap.pop();
+        let swaps = 0;
+        if (this.heap.length > 0) {
+          this.heap[0] = last;
+          swaps = this._siftDown(0);
+        }
+        this.lastOpSummary = `poll() -> ${max.id} (score=${max.priorityScore}) · ${swaps} siftDown swap(s)`;
+        return max;
+      }
+
+      _siftUp(idx) {
+        let swaps = 0;
+        while (idx > 0) {
+          const parent = (idx - 1) >> 1;
+          if (this.heap[idx].priorityScore > this.heap[parent].priorityScore) {
+            [this.heap[idx], this.heap[parent]] = [this.heap[parent], this.heap[idx]];
+            idx = parent;
+            swaps++;
+          } else {
+            break;
+          }
+        }
+        return swaps;
+      }
+
+      _siftDown(idx) {
+        let swaps = 0;
+        const n = this.heap.length;
+        while (true) {
+          let largest = idx;
+          const left = 2 * idx + 1;
+          const right = 2 * idx + 2;
+          if (left < n && this.heap[left].priorityScore > this.heap[largest].priorityScore) {
+            largest = left;
+          }
+          if (right < n && this.heap[right].priorityScore > this.heap[largest].priorityScore) {
+            largest = right;
+          }
+          if (largest !== idx) {
+            [this.heap[idx], this.heap[largest]] = [this.heap[largest], this.heap[idx]];
+            idx = largest;
+            swaps++;
+          } else {
+            break;
+          }
+        }
+        return swaps;
+      }
+
+      // Returns a copy sorted descending by draining a cloned heap (leaves live heap intact)
+      toSortedList() {
+        const clone = new DealPriorityQueue();
+        clone.heap = this.heap.map(cloneDeal);
+        const result = [];
+        while (!clone.isEmpty()) {
+          result.push(clone.poll());
+        }
+        return result;
+      }
+    }
+
+    /* =========================================================================
+       3. PREFIX TRIE (Mirrors Java TrieNode + HashMap<Character, TrieNode>)
+       Time Complexities:
+         - insert(token, dealId): O(k) where k = token length
+         - searchPrefix(prefix):  O(m + r) where m = prefix length, r = results
+       ========================================================================= */
+    class TrieNode {
+      constructor() {
+        this.children = new Map();
+        this.dealIds = new Set(); // Deal IDs that contain a word passing through this node
+        this.words = new Set();   // Canonical words completing at or under this node
+      }
+    }
+
+    class CreatorSearchTrie {
+      constructor() {
+        this.root = new TrieNode();
+        this.nodeCount = 1; // root counts as 1
+        this.tokenCount = 0;
+        this.lastSearchStats = {
+          query: '',
+          nodesVisited: 0,
+          linearChecks: 0,
+          matchedDealCount: 0,
+          matchedTokens: []
+        };
+      }
+
+      // O(k) — inserts normalized word/token associated with dealId
+      insert(rawToken, dealId) {
+        if (!rawToken) return;
+        const token = rawToken.toLowerCase().trim();
+        if (!token) return;
+        let curr = this.root;
+        for (const ch of token) {
+          if (!curr.children.has(ch)) {
+            curr.children.set(ch, new TrieNode());
+            this.nodeCount++;
+          }
+          curr = curr.children.get(ch);
+          curr.dealIds.add(dealId);
+        }
+        if (!curr.words.has(token)) {
+          this.tokenCount++;
+        }
+        curr.words.add(token);
+      }
+
+      // O(m) prefix walk — collects matched deal IDs + instrumentation vs linear scan
+      searchPrefix(rawPrefix, totalDeals) {
+        const prefix = rawPrefix.toLowerCase().trim();
+        if (!prefix) {
+          this.lastSearchStats = {
+            query: '',
+            nodesVisited: 0,
+            linearChecks: totalDeals,
+            matchedDealCount: totalDeals,
+            matchedTokens: []
+          };
+          return { dealIds: null, matchedTokens: [], stats: this.lastSearchStats };
+        }
+
+        let curr = this.root;
+        let nodesVisited = 0;
+        for (const ch of prefix) {
+          nodesVisited++;
+          if (!curr.children.has(ch)) {
+            this.lastSearchStats = {
+              query: prefix,
+              nodesVisited,
+              linearChecks: totalDeals * 4, // creator + brand + tag + handle
+              matchedDealCount: 0,
+              matchedTokens: []
+            };
+            return { dealIds: new Set(), matchedTokens: [], stats: this.lastSearchStats };
+          }
+          curr = curr.children.get(ch);
+        }
+
+        // Gather up to 8 matching tokens under this prefix node via bounded DFS
+        const matchedTokens = [];
+        const stack = [curr];
+        while (stack.length > 0 && matchedTokens.length < 8) {
+          const node = stack.pop();
+          for (const w of node.words) {
+            if (matchedTokens.length < 8) matchedTokens.push(w);
+          }
+          for (const child of node.children.values()) {
+            stack.push(child);
+          }
+        }
+
+        this.lastSearchStats = {
+          query: prefix,
+          nodesVisited,
+          linearChecks: totalDeals * 4,
+          matchedDealCount: curr.dealIds.size,
+          matchedTokens
+        };
+        return { dealIds: new Set(curr.dealIds), matchedTokens, stats: this.lastSearchStats };
+      }
+    }
+
+    /* =========================================================================
+       4. ACTION HISTORY STACK (Mirrors Java Deque/Stack — LIFO Undo)
+       Time Complexities:
+         - push(command): O(1)
+         - pop():         O(1)
+         - peek():        O(1)
+       ========================================================================= */
+    class ActionHistoryStack {
+      constructor(maxSize = 30) {
+        this.stack = [];
+        this.maxSize = maxSize;
+      }
+
+      push(entry) {
+        if (this.stack.length >= this.maxSize) {
+          this.stack.shift(); // bound memory usage
+        }
+        this.stack.push(entry);
+      }
+
+      pop() {
+        return this.stack.length > 0 ? this.stack.pop() : null;
+      }
+
+      peek() {
+        return this.stack.length > 0 ? this.stack[this.stack.length - 1] : null;
+      }
+
+      size() {
+        return this.stack.length;
+      }
+
+      isEmpty() {
+        return this.stack.length === 0;
+      }
+
+      getFramesNewestFirst() {
+        return [...this.stack].reverse();
+      }
+    }
+
+    /* =========================================================================
+       5. HASHMAP INDEX (Mirrors Java HashMap<String, CreatorDeal>)
+       Time Complexities:
+         - put(deal):     O(1) avg
+         - get(dealId):   O(1) avg
+         - stageCounts(): O(1) maintained incrementally on rebuild/update
+       ========================================================================= */
+    class DealMapIndex {
+      constructor() {
+        this.map = new Map();
+        this.stageCounts = {};
+        STAGES.forEach(s => { this.stageCounts[s] = 0; });
+      }
+
+      rebuild(deals) {
+        this.map.clear();
+        STAGES.forEach(s => { this.stageCounts[s] = 0; });
+        for (const deal of deals) {
+          this.map.set(deal.id, deal);
+          this.stageCounts[deal.stage] = (this.stageCounts[deal.stage] || 0) + 1;
+        }
+      }
+
+      get(id) {
+        return this.map.get(id.toUpperCase().trim()) || null;
+      }
+
+      size() {
+        return this.map.size;
+      }
+    }
+
+    /* =========================================================================
+       6. SAMPLE CREATOR DEALS (Realistic, zero real/private personal info)
+       ========================================================================= */
+    function getInitialDeals() {
+      const raw = [
+        { id: 'DL-101', creator: 'Devon Brooks', handle: '@devoncodes', brand: 'Vercel', tag: 'tech', value: 18500, urgency: 'critical', stage: 'Contract', deliverable: '1× YouTube Deep Dive + X thread' },
+        { id: 'DL-102', creator: 'Priya Nair', handle: '@priyastudies', brand: 'Notion', tag: 'education', value: 14000, urgency: 'high', stage: 'Negotiation', deliverable: '2× TikToks + Template Pack' },
+        { id: 'DL-103', creator: 'Marcus Chen', handle: '@marcuslifts', brand: 'Gymshark', tag: 'fitness', value: 22000, urgency: 'high', stage: 'Live', deliverable: 'Instagram Reel Series (3 parts)' },
+        { id: 'DL-104', creator: 'Elena Vance', handle: '@elenadesigns', brand: 'Figma', tag: 'design', value: 12000, urgency: 'medium', stage: 'Contract', deliverable: 'Live Design Workshop' },
+        { id: 'DL-105', creator: 'Tomas Herrera', handle: '@tomasplays', brand: 'HyperX', tag: 'gaming', value: 9500, urgency: 'critical', stage: 'Lead', deliverable: 'Sponsored Twitch Stream (2h)' },
+        { id: 'DL-106', creator: 'Nadia Okafor', handle: '@nadiafinance', brand: 'Wealthfront', tag: 'finance', value: 26000, urgency: 'medium', stage: 'Negotiation', deliverable: 'YouTube Pre-Roll + Newsletter' },
+        { id: 'DL-107', creator: 'Liam Gallagher', handle: '@liamcreates', brand: 'Linear', tag: 'tech', value: 11000, urgency: 'low', stage: 'Lead', deliverable: 'Workflow Breakdown Video' },
+        { id: 'DL-108', creator: 'Sora Takahashi', handle: '@sorakitchen', brand: 'HelloFresh', tag: 'lifestyle', value: 15500, urgency: 'high', stage: 'Negotiation', deliverable: '3× Short-Form Recipe Clips' },
+        { id: 'DL-109', creator: 'Chloe Kim', handle: '@chloestudies', brand: 'Brilliant', tag: 'education', value: 13000, urgency: 'medium', stage: 'Paid', deliverable: 'YouTube Integration (Delivered)' },
+        { id: 'DL-110', creator: 'Jordan Reyes', handle: '@jordanshoots', brand: 'Sony Alpha', tag: 'photography', value: 19000, urgency: 'low', stage: 'Paid', deliverable: 'Gear Review Film (Completed)' }
+      ];
+      return raw.map(d => ({ ...d, priorityScore: computePriorityScore(d) }));
+    }
+
+    /* =========================================================================
+       7. JAVA REFERENCE SOURCE SNIPPETS (for in-app "Java Code" modal)
+       ========================================================================= */
+    const JAVA_SNIPPETS = {
+      heap: `// DealPriorityQueue.java — Binary Max-Heap (O(log n) offer/poll, O(1) peek)
+public class DealPriorityQueue {
+    private final List<CreatorDeal> heap = new ArrayList<>();
+
+    public CreatorDeal peek() {
+        return heap.isEmpty() ? null : heap.get(0); // O(1)
+    }
+
+    public void offer(CreatorDeal deal) {
+        heap.add(deal);
+        siftUp(heap.size() - 1); // O(log n)
+    }
+
+    public CreatorDeal poll() {
+        if (heap.isEmpty()) return null;
+        CreatorDeal max = heap.get(0);
+        CreatorDeal last = heap.remove(heap.size() - 1);
+        if (!heap.isEmpty()) {
+            heap.set(0, last);
+            siftDown(0); // O(log n)
+        }
+        return max;
+    }
+
+    private void siftUp(int i) {
+        while (i > 0) {
+            int parent = (i - 1) / 2;
+            if (heap.get(i).score > heap.get(parent).score) {
+                Collections.swap(heap, i, parent);
+                i = parent;
+            } else break;
+        }
+    }
+
+    private void siftDown(int i) {
+        int n = heap.size();
+        while (true) {
+            int largest = i, left = 2 * i + 1, right = 2 * i + 2;
+            if (left < n && heap.get(left).score > heap.get(largest).score) largest = left;
+            if (right < n && heap.get(right).score > heap.get(largest).score) largest = right;
+            if (largest != i) {
+                Collections.swap(heap, i, largest);
+                i = largest;
+            } else break;
+        }
+    }
+}`,
+      trie: `// CreatorSearchTrie.java — Prefix Trie for O(m) autocomplete
+public class CreatorSearchTrie {
+    private static class TrieNode {
+        Map<Character, TrieNode> children = new HashMap<>();
+        Set<String> dealIds = new HashSet<>();
+    }
+
+    private final TrieNode root = new TrieNode();
+
+    public void insert(String token, String dealId) {
+        TrieNode curr = root;
+        for (char ch : token.toLowerCase().toCharArray()) {
+            curr = curr.children.computeIfAbsent(ch, k -> new TrieNode());
+            curr.dealIds.add(dealId);
+        }
+    }
+
+    // Walks exactly m characters regardless of total deal count n
+    public Set<String> searchPrefix(String prefix) {
+        TrieNode curr = root;
+        for (char ch : prefix.toLowerCase().toCharArray()) {
+            curr = curr.children.get(ch);
+            if (curr == null) return Collections.emptySet();
+        }
+        return new HashSet<>(curr.dealIds);
+    }
+}`,
+      stack: `// ActionHistoryStack.java — Bounded LIFO Undo Stack (O(1) push/pop)
+public class ActionHistoryStack {
+    private final Deque<List<CreatorDeal>> stack = new ArrayDeque<>();
+    private final int maxSize;
+
+    public ActionHistoryStack(int maxSize) {
+        this.maxSize = maxSize;
+    }
+
+    public void push(List<CreatorDeal> snapshot) {
+        if (stack.size() >= maxSize) {
+            stack.removeLast(); // drop oldest frame
+        }
+        stack.push(snapshot); // O(1)
+    }
+
+    public List<CreatorDeal> pop() {
+        return stack.isEmpty() ? null : stack.pop(); // O(1)
+    }
+
+    public int size() {
+        return stack.size();
+    }
+}`
+    };
+
+    /* =========================================================================
+       8. APP STATE & DATA STRUCTURE ORCHESTRATOR
+       ========================================================================= */
+    const STORAGE_KEY = 'creatorflow_ovo_demo_v1';
+    const state = {
+      deals: [],
+      nextIdNum: 111,
+      stageFilter: 'All',
+      searchQuery: '',
+      activeTab: 'heap',
+      highlightedDealId: null,
+      lastLookupQuery: 'DL-101',
+      theme: 'dark',
+      opCount: 0,
+      opLogs: [],
+      // Live Data Structures
+      heap: new DealPriorityQueue(),
+      trie: new CreatorSearchTrie(),
+      undoStack: new ActionHistoryStack(30),
+      mapIndex: new DealMapIndex()
+    };
+
+    function loadPersistedOrDefault() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed.deals) && parsed.deals.length > 0) {
+            state.deals = parsed.deals.map(d => ({ ...d, priorityScore: computePriorityScore(d) }));
+            state.nextIdNum = parsed.nextIdNum || 111;
+            if (parsed.theme === 'light' || parsed.theme === 'dark') state.theme = parsed.theme;
+            return;
+          }
+        }
+      } catch (e) { /* Canvas iframe safe fallback */ }
+      state.deals = getInitialDeals();
+      state.nextIdNum = 111;
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          deals: state.deals,
+          nextIdNum: state.nextIdNum,
+          theme: state.theme
+        }));
+      } catch (e) { /* Ignore storage errors */ }
+    }
+
+    function logOp(opName, detail) {
+      state.opCount++;
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      state.opLogs.unshift({ opName, detail, ts });
+      if (state.opLogs.length > 18) state.opLogs.pop();
+    }
+
+    // Rebuilds all 4 data structures from canonical deals array
+    function rebuildIndexes() {
+      state.deals.forEach(d => { d.priorityScore = computePriorityScore(d); });
+
+      // 1. Rebuild HashMap Index
+      state.mapIndex.rebuild(state.deals);
+
+      // 2. Rebuild Max-Heap Priority Queue (active deals only)
+      state.heap = new DealPriorityQueue();
+      for (const deal of state.deals) {
+        if (deal.stage !== 'Paid') {
+          state.heap.offer(deal);
+        }
+      }
+
+      // 3. Rebuild Prefix Trie (creator, handle, brand, tag, deal id)
+      state.trie = new CreatorSearchTrie();
+      for (const deal of state.deals) {
+        const tokens = [
+          deal.creator,
+          ...deal.creator.split(/\s+/),
+          deal.handle.replace('@', ''),
+          deal.brand,
+          ...deal.brand.split(/\s+/),
+          deal.tag,
+          deal.id
+        ];
+        for (const t of tokens) {
+          state.trie.insert(t, deal.id);
+        }
+      }
+    }
+
+    function pushUndoSnapshot(actionLabel, dealId) {
+      state.undoStack.push({
+        label: actionLabel,
+        dealId,
+        time: new Date().toTimeString().slice(0, 8),
+        snapshot: cloneDealsList(state.deals),
+        nextIdNum: state.nextIdNum
+      });
+    }
+
+    /* =========================================================================
+       9. MUTATIONS (All push to ActionHistoryStack for O(1) Undo)
+       ========================================================================= */
+    function addDeal(formData) {
+      const id = `DL-${state.nextIdNum}`;
+      pushUndoSnapshot(`Add ${id} (${formData.brand})`, id);
+      state.nextIdNum++;
+      const deal = {
+        id,
+        creator: formData.creator.trim(),
+        handle: formData.handle.trim().startsWith('@') ? formData.handle.trim() : '@' + formData.handle.trim(),
+        brand: formData.brand.trim(),
+        tag: formData.tag.trim().toLowerCase(),
+        value: Number(formData.value) || 1000,
+        urgency: formData.urgency,
+        stage: formData.stage,
+        deliverable: formData.deliverable.trim(),
+        priorityScore: 0
+      };
+      deal.priorityScore = computePriorityScore(deal);
+      state.deals.push(deal);
+      rebuildIndexes();
+      logOp('Heap.offer()', `Inserted ${deal.id} (score=${deal.priorityScore}) · Trie indexed · Stack.push()`);
+      state.highlightedDealId = deal.id;
+      persistState();
+      render();
+      showToast(`Added ${deal.creator} × ${deal.brand} (score ${deal.priorityScore})`, 'green');
+    }
+
+    function advanceDealStage(dealId) {
+      const deal = state.mapIndex.get(dealId);
+      if (!deal) return;
+      const idx = STAGES.indexOf(deal.stage);
+      if (idx === -1 || idx >= STAGES.length - 1) return;
+      const nextStage = STAGES[idx + 1];
+      pushUndoSnapshot(`${deal.id}: ${deal.stage} → ${nextStage}`, deal.id);
+      const oldScore = deal.priorityScore;
+      deal.stage = nextStage;
+      rebuildIndexes();
+      logOp(
+        nextStage === 'Paid' ? 'Heap.poll()' : 'Heap.reheapify()',
+        `${deal.id} moved ${STAGES[idx]} → ${nextStage} (score ${oldScore} → ${deal.priorityScore})`
+      );
+      state.highlightedDealId = deal.id;
+      persistState();
+      render();
+      showToast(`${deal.id} moved to ${nextStage}`, 'green');
+    }
+
+    function setDealStage(dealId, newStage) {
+      const deal = state.mapIndex.get(dealId);
+      if (!deal || deal.stage === newStage) return;
+      const oldStage = deal.stage;
+      pushUndoSnapshot(`${deal.id}: ${oldStage} → ${newStage}`, deal.id);
+      deal.stage = newStage;
+      rebuildIndexes();
+      logOp('Map.put() + Heap', `${deal.id} stage ${oldStage} → ${newStage} · score=${deal.priorityScore}`);
+      state.highlightedDealId = deal.id;
+      persistState();
+      render();
+      showToast(`${deal.id} set to ${newStage}`, 'green');
+    }
+
+    function deleteDeal(dealId) {
+      const deal = state.mapIndex.get(dealId);
+      if (!deal) return;
+      pushUndoSnapshot(`Delete ${deal.id} (${deal.creator})`, deal.id);
+      state.deals = state.deals.filter(d => d.id !== dealId);
+      rebuildIndexes();
+      logOp('Map.remove()', `Deleted ${dealId} · Stack depth=${state.undoStack.size()}`);
+      if (state.highlightedDealId === dealId) state.highlightedDealId = null;
+      persistState();
+      render();
+      showToast(`Removed ${deal.id} — click Undo to restore`, 'amber');
+    }
+
+    function pollTopDeal() {
+      const top = state.heap.peek();
+      if (!top) return;
+      advanceDealStage(top.id);
+    }
+
+    function performUndo() {
+      const frame = state.undoStack.pop();
+      if (!frame) return;
+      state.deals = cloneDealsList(frame.snapshot);
+      state.nextIdNum = frame.nextIdNum;
+      rebuildIndexes();
+      logOp('Stack.pop()', `Reverted: "${frame.label}" · depth=${state.undoStack.size()}`);
+      state.highlightedDealId = frame.dealId || null;
+      persistState();
+      render();
+      showToast(`Undid: ${frame.label}`, 'amber');
+    }
+
+    function resetDemoData() {
+      pushUndoSnapshot('Reset demo dataset', 'ALL');
+      state.deals = getInitialDeals();
+      state.nextIdNum = 111;
+      state.stageFilter = 'All';
+      state.searchQuery = '';
+      state.highlightedDealId = null;
+      document.getElementById('searchInput').value = '';
+      rebuildIndexes();
+      logOp('Reset', 'Loaded 10 sample creator deals · all 4 structures rebuilt');
+      persistState();
+      render();
+      showToast('Demo data reset (you can even Undo the reset!)', 'green');
+    }
+
+    /* =========================================================================
+       10. HELPERS & RENDERING
+       ========================================================================= */
+    function formatUSD(num) {
+      return '$' + Math.round(num).toLocaleString('en-US');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function highlightPrefix(text, prefix) {
+      if (!prefix) return escapeHtml(text);
+      const lower = text.toLowerCase();
+      const p = prefix.toLowerCase();
+      const idx = lower.indexOf(p);
+      if (idx === -1) return escapeHtml(text);
+      return (
+        escapeHtml(text.slice(0, idx)) +
+        `<span class="match-hl">${escapeHtml(text.slice(idx, idx + p.length))}</span>` +
+        escapeHtml(text.slice(idx + p.length))
+      );
+    }
+
+    function showToast(msg, variant = '') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `toast ${variant}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(20px)';
+        el.style.transition = 'all 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
+    }
+
+    function renderThemeIcon() {
+      const btn = document.getElementById('themeBtn');
+      if (state.theme === 'dark') {
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+      } else {
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+      }
+    }
+
+    function renderKPIs() {
+      let activeVal = 0, activeCount = 0, paidVal = 0, paidCount = 0;
+      for (const d of state.deals) {
+        if (d.stage === 'Paid') {
+          paidVal += d.value;
+          paidCount++;
+        } else {
+          activeVal += d.value;
+          activeCount++;
+        }
+      }
+      const top = state.heap.peek();
+      document.getElementById('kpiPipeline').textContent = formatUSD(activeVal);
+      document.getElementById('kpiPipelineSub').textContent = `${activeCount} active deals in Max-Heap`;
+      document.getElementById('kpiTopScore').textContent = top ? top.priorityScore : '—';
+      document.getElementById('kpiTopSub').textContent = top ? `${top.creator} × ${top.brand}` : 'No active deals left';
+      document.getElementById('kpiPaid').textContent = formatUSD(paidVal);
+      document.getElementById('kpiPaidSub').textContent = `${paidCount} completed sponsorships`;
+      document.getElementById('kpiTokens').textContent = state.trie.tokenCount;
+      document.getElementById('kpiTokensSub').textContent = `${state.trie.nodeCount} trie nodes · ${state.mapIndex.size()} map keys`;
+
+      // Undo button state
+      const undoBtn = document.getElementById('undoBtn');
+      const depth = state.undoStack.size();
+      undoBtn.disabled = depth === 0;
+      document.getElementById('stackCountBadge').textContent = depth;
+      const topUndo = state.undoStack.peek();
+      undoBtn.title = topUndo ? `Undo: ${topUndo.label}` : 'Undo Stack is empty';
+    }
+
+    function renderSpotlight() {
+      const container = document.getElementById('spotlightCard');
+      const top = state.heap.peek();
+      if (!top) {
+        container.innerHTML = `
+          <div style="text-align:center;padding:18px 0;">
+            <div class="spotlight-title">All active deals completed!</div>
+            <div class="spotlight-sub">The Max-Heap is empty. Add a new deal or click Reset to reload sample sponsorships.</div>
+          </div>`;
+        return;
+      }
+      const nextIdx = STAGES.indexOf(top.stage) + 1;
+      const nextStage = nextIdx < STAGES.length ? STAGES[nextIdx] : 'Paid';
+      const valNorm = (top.value / 1000).toFixed(1);
+      const urg = URGENCY_FACTOR[top.urgency];
+      const stg = STAGE_MULTIPLIER[top.stage];
+
+      container.innerHTML = `
+        <div class="spotlight-top">
+          <div>
+            <div class="spotlight-eyebrow">
+              <span class="pulse-dot"></span>
+              Top Deal Next · Heap Root [0]
+            </div>
+            <div class="spotlight-title">${escapeHtml(top.creator)} <span style="color:var(--text-dim);font-weight:400;">×</span> ${escapeHtml(top.brand)}</div>
+            <div class="spotlight-sub">${escapeHtml(top.handle)} · ${escapeHtml(top.deliverable)} · <span class="deal-id">${escapeHtml(top.id)}</span></div>
+          </div>
+          <div class="score-orb">
+            <div class="score-orb-val">${top.priorityScore}</div>
+            <div class="score-orb-label">Priority Score</div>
+          </div>
+        </div>
+        <div class="formula-bar">
+          <span>Weight Formula:</span>
+          <span>Value <strong>(${formatUSD(top.value)} ÷ 1k = ${valNorm})</strong></span>
+          <span>× Urgency <strong>(${URGENCY_LABEL[top.urgency]} ×${urg})</strong></span>
+          <span>× Stage <strong>(${top.stage} ×${stg})</strong></span>
+          <span>× 10 = <strong>${top.priorityScore}</strong></span>
+        </div>
+        <div class="spotlight-actions">
+          <button class="btn btn-primary" type="button" data-action="poll-top">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            Advance to ${nextStage} (poll &amp; re-heapify)
+          </button>
+          <button class="btn btn-success" type="button" data-action="mark-paid" data-id="${escapeHtml(top.id)}">Mark Paid</button>
+          <button class="btn btn-secondary" type="button" data-action="inspect-id" data-id="${escapeHtml(top.id)}">Inspect in HashMap</button>
+        </div>
+      `;
+    }
+
+    function renderStageFilters() {
+      const bar = document.getElementById('stageFilters');
+      const allCount = state.deals.length;
+      const pills = [
+        { name: 'All', count: allCount },
+        ...STAGES.map(s => ({ name: s, count: state.mapIndex.stageCounts[s] || 0 }))
+      ];
+      bar.innerHTML = pills.map(p => `
+        <button class="filter-pill ${state.stageFilter === p.name ? 'active' : ''}" type="button" data-stage="${p.name}">
+          ${p.name} <span class="pill-count">${p.count}</span>
+        </button>
+      `).join('');
+    }
+
+    function getFilteredDeals() {
+      const searchRes = state.trie.searchPrefix(state.searchQuery, state.deals.length);
+      // Sorted active deals via heap + Paid deals at bottom
+      const sortedActive = state.heap.toSortedList();
+      const paidDeals = state.deals.filter(d => d.stage === 'Paid');
+      const ordered = [...sortedActive, ...paidDeals];
+
+      return ordered.filter(d => {
+        if (state.stageFilter !== 'All' && d.stage !== state.stageFilter) return false;
+        if (searchRes.dealIds !== null && !searchRes.dealIds.has(d.id)) return false;
+        return true;
+      });
+    }
+
+    function renderDealList() {
+      const list = document.getElementById('dealList');
+      const filtered = getFilteredDeals();
+      document.getElementById('visibleCount').textContent = filtered.length;
+      const sortBadge = document.getElementById('sortBadge');
+      sortBadge.textContent = state.searchQuery
+        ? `Trie O(m) Filter: "${state.searchQuery}"`
+        : 'Sorted by Max-Heap Priority';
+
+      // Map heap array positions for quick display of live index
+      const heapPosMap = new Map();
+      state.heap.heap.forEach((d, idx) => heapPosMap.set(d.id, idx));
+      const maxScore = Math.max(100, state.heap.peek()?.priorityScore || 100);
+
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <div style="font-weight:700;color:var(--text);margin-bottom:4px;">No matching creator deals</div>
+            <div>Try clearing your Trie prefix search or switching the stage filter.</div>
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(d => {
+        const heapIdx = heapPosMap.has(d.id) ? heapPosMap.get(d.id) : null;
+        const pct = d.stage === 'Paid' ? 0 : Math.min(100, Math.round((d.priorityScore / maxScore) * 100));
+        const isHl = state.highlightedDealId === d.id;
+        return `
+          <div class="deal-row ${isHl ? 'highlighted' : ''}" data-deal-id="${escapeHtml(d.id)}">
+            <div class="heap-idx ${heapIdx === 0 ? 'top' : ''}" title="${heapIdx !== null ? `Live Max-Heap array index [${heapIdx}]` : 'Paid (removed from active Max-Heap)'}">
+              ${heapIdx !== null ? `[${heapIdx}]` : '✓'}
+            </div>
+            <div class="deal-main">
+              <div class="deal-title-line">
+                <span class="deal-creator">${highlightPrefix(d.creator, state.searchQuery)}</span>
+                <span style="color:var(--text-dim);">×</span>
+                <span style="font-weight:600;color:var(--text-muted);">${highlightPrefix(d.brand, state.searchQuery)}</span>
+                <span class="deal-id">${highlightPrefix(d.id, state.searchQuery)}</span>
+              </div>
+              <div class="deal-meta">
+                <span>${highlightPrefix(d.handle, state.searchQuery)}</span>
+                <span>·</span>
+                <span class="tag-chip">#${highlightPrefix(d.tag, state.searchQuery)}</span>
+                <span>·</span>
+                <span>${escapeHtml(d.deliverable)}</span>
+              </div>
+            </div>
+            <div class="deal-val-col">
+              <div class="deal-val">${formatUSD(d.value)}</div>
+              <span class="urgency-badge urg-${d.urgency}">${URGENCY_LABEL[d.urgency]}</span>
+            </div>
+            <div class="stage-col">
+              <select class="stage-select" data-action="change-stage" data-id="${escapeHtml(d.id)}" aria-label="Change stage for ${escapeHtml(d.id)}">
+                ${STAGES.map(s => `<option value="${s}" ${d.stage === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </div>
+            <div class="score-col">
+              <div class="score-num">
+                <span style="color:var(--text-dim);font-weight:500;">Score</span>
+                <span>${d.stage === 'Paid' ? 'Paid' : d.priorityScore}</span>
+              </div>
+              <div class="score-bar-bg">
+                <div class="score-bar-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="row-actions">
+              ${d.stage !== 'Paid' ? `<button class="btn-mini" type="button" data-action="advance" data-id="${escapeHtml(d.id)}" title="Advance stage">→</button>` : ''}
+              <button class="btn-danger-ghost" type="button" data-action="delete" data-id="${escapeHtml(d.id)}" title="Delete deal (Undoable)" aria-label="Delete ${escapeHtml(d.id)}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTrieDropdown() {
+      const dd = document.getElementById('trieDropdown');
+      const clearBtn = document.getElementById('searchClear');
+      const q = state.searchQuery.trim();
+      clearBtn.classList.toggle('visible', q.length > 0);
+      if (!q) {
+        dd.classList.remove('open');
+        return;
+      }
+      const res = state.trie.searchPrefix(q, state.deals.length);
+      const stats = res.stats;
+      const meta = document.getElementById('trieDdMeta');
+      const list = document.getElementById('trieDdList');
+      meta.innerHTML = `
+        <span>Trie walked <strong class="mono">${stats.nodesVisited}</strong> nodes vs <strong class="mono">${stats.linearChecks}</strong> linear field checks</span>
+        <span class="bigo-tag">${stats.matchedDealCount} hit${stats.matchedDealCount === 1 ? '' : 's'}</span>
+      `;
+      if (res.dealIds.size === 0) {
+        list.innerHTML = `<div style="padding:10px 12px;color:var(--text-dim);font-size:12px;">No prefix matches for "${escapeHtml(q)}"</div>`;
+      } else {
+        const matchedDeals = [...res.dealIds].slice(0, 6).map(id => state.mapIndex.get(id)).filter(Boolean);
+        list.innerHTML = matchedDeals.map(d => `
+          <button class="trie-dd-item" type="button" data-pick-deal="${escapeHtml(d.id)}">
+            <span>
+              <strong>${highlightPrefix(d.creator, q)}</strong>
+              <span style="color:var(--text-dim);"> · ${highlightPrefix(d.brand, q)}</span>
+              <span class="tag-chip" style="margin-left:4px;">#${highlightPrefix(d.tag, q)}</span>
+            </span>
+            <span class="deal-id">${escapeHtml(d.id)}</span>
+          </button>
+        `).join('');
+      }
+      dd.classList.add('open');
+    }
+
+    function buildHeapSvg(heapArr) {
+      const nodes = heapArr.slice(0, 7); // render top 3 levels cleanly (0..6)
+      if (nodes.length === 0) {
+        return `<div style="text-align:center;color:var(--text-dim);padding:16px;font-size:12px;">Heap is empty</div>`;
+      }
+      const coords = [
+        { x: 170, y: 28 },  // 0
+        { x: 88,  y: 80 },  // 1
+        { x: 252, y: 80 },  // 2
+        { x: 46,  y: 132 }, // 3
+        { x: 130, y: 132 }, // 4
+        { x: 210, y: 132 }, // 5
+        { x: 294, y: 132 }  // 6
+      ];
+      let lines = '';
+      for (let i = 1; i < nodes.length; i++) {
+        const p = (i - 1) >> 1;
+        lines += `<line x1="${coords[p].x}" y1="${coords[p].y}" x2="${coords[i].x}" y2="${coords[i].y}" stroke="var(--border-strong)" stroke-width="1.5" />`;
+      }
+      let circles = '';
+      for (let i = 0; i < nodes.length; i++) {
+        const d = nodes[i];
+        const isRoot = i === 0;
+        const isHl = state.highlightedDealId === d.id;
+        circles += `
+          <g style="cursor:pointer" data-action="highlight-deal" data-id="${escapeHtml(d.id)}">
+            <circle cx="${coords[i].x}" cy="${coords[i].y}" r="${isRoot ? 21 : 18}"
+              fill="${isRoot ? 'var(--accent)' : (isHl ? 'var(--accent-soft)' : 'var(--bg-card)')}"
+              stroke="${isRoot || isHl ? 'var(--accent-hover)' : 'var(--border-strong)'}" stroke-width="1.8" />
+            <text x="${coords[i].x}" y="${coords[i].y - 1}" text-anchor="middle" dominant-baseline="central"
+              font-family="var(--font-mono)" font-size="11" font-weight="700"
+              fill="${isRoot ? '#ffffff' : 'var(--text)'}">${d.priorityScore}</text>
+            <text x="${coords[i].x}" y="${coords[i].y + 10}" text-anchor="middle"
+              font-family="var(--font-mono)" font-size="7.5"
+              fill="${isRoot ? 'rgba(255,255,255,0.85)' : 'var(--text-dim)'}">[${i}]</text>
+          </g>`;
+      }
+      return `<svg viewBox="0 0 340 162" width="100%" style="display:block;max-width:340px;margin:0 auto;">${lines}${circles}</svg>`;
+    }
+
+    function renderInspector() {
+      const body = document.getElementById('inspectorBody');
+      document.querySelectorAll('.insp-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+      });
+
+      if (state.activeTab === 'heap') {
+        const arr = state.heap.heap;
+        body.innerHTML = `
+          <div style="font-size:12px;color:var(--text-muted);">
+            Binary Max-Heap stores active deals in an array where parent <code class="mono">[(i-1)/2]</code> always has a score &ge; children <code class="mono">[2i+1]</code> and <code class="mono">[2i+2]</code>.
+          </div>
+          <div>
+            <div class="insp-section-title">
+              <span>Live Binary Heap Tree (Top ${Math.min(7, arr.length)} of ${arr.length})</span>
+              <span class="bigo-tag">O(log n)</span>
+            </div>
+            <div class="heap-svg-wrap">${buildHeapSvg(arr)}</div>
+          </div>
+          <div>
+            <div class="insp-section-title">
+              <span>Backing Array Order</span>
+              <span class="mono" style="font-size:10px;">size = ${arr.length}</span>
+            </div>
+            <div class="heap-array">
+              ${arr.map((d, i) => `
+                <button class="heap-cell ${state.highlightedDealId === d.id ? 'active' : ''}" type="button" data-action="highlight-deal" data-id="${escapeHtml(d.id)}" title="${escapeHtml(d.creator)} × ${escapeHtml(d.brand)}">
+                  <span class="idx">[${i}]</span><span class="sc">${d.priorityScore}</span> <span style="color:var(--text-dim);">${escapeHtml(d.id.replace('DL-','#'))}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="lookup-result mono" style="font-size:11px;color:var(--text-muted);">
+            Last op: <span style="color:var(--green);">${escapeHtml(state.heap.lastOpSummary)}</span>
+          </div>
+        `;
+      } else if (state.activeTab === 'trie') {
+        const s = state.trie.lastSearchStats;
+        const speedup = s.nodesVisited > 0 ? (s.linearChecks / s.nodesVisited).toFixed(1) : '—';
+        body.innerHTML = `
+          <div style="font-size:12px;color:var(--text-muted);">
+            Prefix Trie walks one character per edge (<code class="mono">O(m)</code> where <em>m</em> = query length) instead of scanning every field across all <em>n</em> deals.
+          </div>
+          <div class="stat-pair">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Trie Nodes Visited</div>
+              <div class="mini-stat-val" style="color:var(--green);">${s.query ? s.nodesVisited : '0'}</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Linear Scan Checks</div>
+              <div class="mini-stat-val" style="color:var(--amber);">${state.deals.length * 4}</div>
+            </div>
+          </div>
+          <div class="stat-pair">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Total Trie Nodes</div>
+              <div class="mini-stat-val">${state.trie.nodeCount}</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Fewer Steps</div>
+              <div class="mini-stat-val" style="color:var(--accent-hover);">${speedup !== '—' ? speedup + '×' : '—'}</div>
+            </div>
+          </div>
+          <div>
+            <div class="insp-section-title"><span>1-Click Sample Prefixes</span></div>
+            <div class="sample-chips">
+              ${['te', 'ed', 'no', 'ver', 'fi', 'de', 'ga', 'ma'].map(p => `
+                <button class="sample-chip" type="button" data-sample-prefix="${p}">"${p}"</button>
+              `).join('')}
+            </div>
+          </div>
+          ${s.query ? `
+            <div>
+              <div class="insp-section-title"><span>Matched Tokens (${s.matchedTokens.length})</span></div>
+              <div class="heap-array">
+                ${s.matchedTokens.map(t => `<span class="heap-cell">${highlightPrefix(t, s.query)}</span>`).join('') || '<span style="font-size:12px;color:var(--text-dim);">No tokens matched</span>'}
+              </div>
+            </div>
+          ` : ''}
+        `;
+      } else if (state.activeTab === 'stack') {
+        const frames = state.undoStack.getFramesNewestFirst();
+        body.innerHTML = `
+          <div style="font-size:12px;color:var(--text-muted);">
+            Every mutation pushes an immutable snapshot onto a bounded LIFO stack (<code class="mono">O(1)</code>). Clicking <strong>Undo</strong> pops the top frame to revert instantly.
+          </div>
+          <div class="stat-pair">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Stack Depth</div>
+              <div class="mini-stat-val">${frames.length} / 30</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Complexity</div>
+              <div class="mini-stat-val" style="color:var(--green);">O(1)</div>
+            </div>
+          </div>
+          <div>
+            <div class="insp-section-title">
+              <span>LIFO Stack Frames (TOP → Bottom)</span>
+              ${frames.length > 0 ? `<button class="btn-mini" type="button" data-action="undo">pop()</button>` : ''}
+            </div>
+            <div class="stack-list">
+              ${frames.length === 0
+                ? `<div class="lookup-result" style="color:var(--text-dim);text-align:center;">Stack is empty — advance, add, or delete a deal to push a frame.</div>`
+                : frames.map((f, i) => `
+                  <div class="stack-frame ${i === 0 ? 'top' : ''}">
+                    <span>
+                      ${i === 0 ? '<strong style="color:var(--amber);font-family:var(--font-mono);margin-right:4px;">TOP →</strong>' : ''}
+                      ${escapeHtml(f.label)}
+                    </span>
+                    <span class="mono" style="font-size:10px;color:var(--text-dim);">${f.time}</span>
+                  </div>
+                `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.activeTab === 'map') {
+        const hit = state.mapIndex.get(state.lastLookupQuery);
+        body.innerHTML = `
+          <div style="font-size:12px;color:var(--text-muted);">
+            <code class="mono">HashMap&lt;String, CreatorDeal&gt;</code> provides constant-time <strong>O(1)</strong> lookup by Deal ID and powers stage-count KPI pills without re-scanning.
+          </div>
+          <div>
+            <div class="insp-section-title"><span>Live O(1) ID Lookup Tester</span></div>
+            <div class="lookup-row">
+              <input id="mapLookupInput" class="lookup-input" type="text" value="${escapeHtml(state.lastLookupQuery)}" placeholder="e.g. DL-104" />
+              <button id="mapLookupBtn" class="btn btn-primary" type="button" style="padding:7px 12px;">get()</button>
+            </div>
+          </div>
+          <div class="lookup-result">
+            ${hit ? `
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <strong class="mono" style="color:var(--green);">HIT · 1 hash lookup</strong>
+                <span class="deal-id">${escapeHtml(hit.id)}</span>
+              </div>
+              <div style="font-weight:700;">${escapeHtml(hit.creator)} × ${escapeHtml(hit.brand)}</div>
+              <div style="color:var(--text-muted);font-size:11px;margin-top:2px;">
+                Stage: <strong>${hit.stage}</strong> · Value: <strong>${formatUSD(hit.value)}</strong> · Score: <strong>${hit.priorityScore}</strong>
+              </div>
+            ` : `<span style="color:var(--rose);">Key "${escapeHtml(state.lastLookupQuery)}" not found in HashMap.</span>`}
+          </div>
+          <div>
+            <div class="insp-section-title"><span>Quick Keys</span></div>
+            <div class="sample-chips">
+              ${state.deals.slice(0, 6).map(d => `<button class="sample-chip" type="button" data-map-key="${escapeHtml(d.id)}">${escapeHtml(d.id)}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderOpLog() {
+      document.getElementById('opCountBadge').textContent = `${state.opCount} ops`;
+      const logBox = document.getElementById('opLog');
+      if (state.opLogs.length === 0) {
+        logBox.innerHTML = `<div style="color:var(--text-dim);">No operations logged yet.</div>`;
+        return;
+      }
+      logBox.innerHTML = state.opLogs.map(entry => `
+        <div class="log-entry">
+          <span style="color:var(--text-dim);">[${entry.ts}]</span>
+          <span class="log-op">${escapeHtml(entry.opName)}</span>
+          ${escapeHtml(entry.detail)}
+        </div>
+      `).join('');
+    }
+
+    function render() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      renderThemeIcon();
+      renderKPIs();
+      renderSpotlight();
+      renderStageFilters();
+      renderDealList();
+      renderTrieDropdown();
+      renderInspector();
+      renderOpLog();
+    }
+
+    /* =========================================================================
+       11. EVENT LISTENERS & MODAL CONTROLS
+       ========================================================================= */
+    function updateAddFormPreview() {
+      const fake = {
+        value: Number(document.getElementById('fValue').value) || 0,
+        urgency: document.getElementById('fUrgency').value,
+        stage: document.getElementById('fStage').value
+      };
+      document.getElementById('previewScore').textContent = computePriorityScore(fake);
+    }
+
+    function openAddModal() {
+      updateAddFormPreview();
+      document.getElementById('addModal').classList.add('open');
+      setTimeout(() => document.getElementById('fCreator').focus(), 40);
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.remove('open');
+    }
+
+    let currentJavaTab = 'heap';
+    function openJavaModal(tab = 'heap') {
+      currentJavaTab = tab;
+      document.getElementById('javaCodeView').textContent = JAVA_SNIPPETS[tab];
+      document.querySelectorAll('#javaCodeTabs button').forEach(b => {
+        b.classList.toggle('active', b.dataset.java === tab);
+      });
+      document.getElementById('javaModal').classList.add('open');
+    }
+
+    function closeJavaModal() {
+      document.getElementById('javaModal').classList.remove('open');
+    }
+
+    function bindEvents() {
+      // Search input (Trie prefix query)
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        renderDealList();
+        renderTrieDropdown();
+        if (state.activeTab === 'trie') renderInspector();
+      });
+      searchInput.addEventListener('focus', () => {
+        if (state.searchQuery.trim()) renderTrieDropdown();
+      });
+      document.getElementById('searchClear').addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        renderDealList();
+        renderTrieDropdown();
+        if (state.activeTab === 'trie') renderInspector();
+        searchInput.focus();
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.search-wrap')) {
+          document.getElementById('trieDropdown').classList.remove('open');
+        }
+      });
+
+      // Trie dropdown click
+      document.getElementById('trieDropdown').addEventListener('click', e => {
+        const btn = e.target.closest('[data-pick-deal]');
+        if (!btn) return;
+        const id = btn.dataset.pickDeal;
+        state.highlightedDealId = id;
+        state.lastLookupQuery = id;
+        document.getElementById('trieDropdown').classList.remove('open');
+        renderDealList();
+        const row = document.querySelector(`[data-deal-id="${id}"]`);
+        if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      // Header buttons
+      document.getElementById('undoBtn').addEventListener('click', performUndo);
+      document.getElementById('resetBtn').addEventListener('click', resetDemoData);
+      document.getElementById('addDealBtn').addEventListener('click', openAddModal);
+      document.getElementById('javaCodeBtn').addEventListener('click', () => openJavaModal('heap'));
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        persistState();
+        renderThemeIcon();
+        document.documentElement.setAttribute('data-theme', state.theme);
+      });
+
+      // Keyboard shortcut Ctrl/Cmd+Z for Undo
+      document.addEventListener('keydown', e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !e.target.matches('input,textarea,select')) {
+          e.preventDefault();
+          performUndo();
+        }
+        if (e.key === 'Escape') {
+          closeAddModal();
+          closeJavaModal();
+          document.getElementById('trieDropdown').classList.remove('open');
+        }
+      });
+
+      // Spotlight & Deal List delegated actions
+      document.getElementById('spotlightCard').addEventListener('click', e => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        if (action === 'poll-top') pollTopDeal();
+        if (action === 'mark-paid') setDealStage(btn.dataset.id, 'Paid');
+        if (action === 'inspect-id') {
+          state.activeTab = 'map';
+          state.lastLookupQuery = btn.dataset.id;
+          renderInspector();
+        }
+      });
+
+      document.getElementById('stageFilters').addEventListener('click', e => {
+        const btn = e.target.closest('[data-stage]');
+        if (!btn) return;
+        state.stageFilter = btn.dataset.stage;
+        renderStageFilters();
+        renderDealList();
+      });
+
+      document.getElementById('dealList').addEventListener('click', e => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        if (btn.dataset.action === 'advance') advanceDealStage(btn.dataset.id);
+        if (btn.dataset.action === 'delete') deleteDeal(btn.dataset.id);
+      });
+
+      document.getElementById('dealList').addEventListener('change', e => {
+        const sel = e.target.closest('[data-action="change-stage"]');
+        if (!sel) return;
+        setDealStage(sel.dataset.id, sel.value);
+      });
+
+      // Inspector tabs & delegated clicks
+      document.querySelectorAll('.insp-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.activeTab = tab.dataset.tab;
+          renderInspector();
+        });
+      });
+
+      document.getElementById('inspectorBody').addEventListener('click', e => {
+        const hlBtn = e.target.closest('[data-action="highlight-deal"]');
+        if (hlBtn) {
+          state.highlightedDealId = hlBtn.dataset.id;
+          renderDealList();
+          renderInspector();
+          const row = document.querySelector(`[data-deal-id="${hlBtn.dataset.id}"]`);
+          if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        const prefixBtn = e.target.closest('[data-sample-prefix]');
+        if (prefixBtn) {
+          const p = prefixBtn.dataset.samplePrefix;
+          state.searchQuery = p;
+          searchInput.value = p;
+          renderDealList();
+          renderTrieDropdown();
+          renderInspector();
+          return;
+        }
+        const undoAction = e.target.closest('[data-action="undo"]');
+        if (undoAction) {
+          performUndo();
+          return;
+        }
+        const mapKeyBtn = e.target.closest('[data-map-key]');
+        if (mapKeyBtn) {
+          state.lastLookupQuery = mapKeyBtn.dataset.mapKey;
+          state.highlightedDealId = mapKeyBtn.dataset.mapKey;
+          renderDealList();
+          renderInspector();
+          return;
+        }
+        if (e.target.id === 'mapLookupBtn') {
+          const val = document.getElementById('mapLookupInput').value.trim().toUpperCase();
+          state.lastLookupQuery = val;
+          const hit = state.mapIndex.get(val);
+          logOp('HashMap.get()', hit ? `"${val}" -> HIT in 1 step` : `"${val}" -> MISS`);
+          if (hit) state.highlightedDealId = hit.id;
+          renderDealList();
+          renderInspector();
+          renderOpLog();
+        }
+      });
+
+      // Add Deal modal
+      document.getElementById('closeAddModal').addEventListener('click', closeAddModal);
+      document.getElementById('cancelAddModal').addEventListener('click', closeAddModal);
+      document.getElementById('addModal').addEventListener('click', e => {
+        if (e.target.id === 'addModal') closeAddModal();
+      });
+      ['fValue', 'fUrgency', 'fStage'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateAddFormPreview);
+        document.getElementById(id).addEventListener('change', updateAddFormPreview);
+      });
+      document.getElementById('addDealForm').addEventListener('submit', e => {
+        e.preventDefault();
+        addDeal({
+          creator: document.getElementById('fCreator').value,
+          handle: document.getElementById('fHandle').value,
+          brand: document.getElementById('fBrand').value,
+          tag: document.getElementById('fTag').value,
+          value: document.getElementById('fValue').value,
+          urgency: document.getElementById('fUrgency').value,
+          stage: document.getElementById('fStage').value,
+          deliverable: document.getElementById('fDeliverable').value
+        });
+        e.target.reset();
+        document.getElementById('fValue').value = 12000;
+        document.getElementById('fUrgency').value = 'high';
+        document.getElementById('fStage').value = 'Negotiation';
+        closeAddModal();
+      });
+
+      // Java modal
+      document.getElementById('closeJavaModal').addEventListener('click', closeJavaModal);
+      document.getElementById('closeJavaModalBtn').addEventListener('click', closeJavaModal);
+      document.getElementById('javaModal').addEventListener('click', e => {
+        if (e.target.id === 'javaModal') closeJavaModal();
+      });
+      document.getElementById('javaCodeTabs').addEventListener('click', e => {
+        const btn = e.target.closest('[data-java]');
+        if (!btn) return;
+        openJavaModal(btn.dataset.java);
+      });
+    }
+
+    // Boot
+    loadPersistedOrDefault();
+    rebuildIndexes();
+    logOp('Init', `Built Max-Heap (${state.heap.size()}), Trie (${state.trie.tokenCount} tokens), HashMap (${state.mapIndex.size()})`);
+    bindEvents();
+    render();
+  </script>
+</body>
+</html>
